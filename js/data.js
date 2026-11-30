@@ -65,6 +65,90 @@ window.GGWP_DATA = {
       tag: "RPG Kinh điển",
       img: "images/7_anh_dau/anh_07.jpg",
       url: "review.html?game=palworld"
+    },
+    {
+      title: "Elden Ring",
+      tag: "Souls-like",
+      img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900.jpg",
+      url: "review.html?game=palworld"
+    },
+    {
+      title: "Baldur's Gate 3",
+      tag: "CRPG",
+      img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/library_600x900.jpg",
+      url: "review.html?game=palworld"
+    },
+    {
+      title: "Sekiro: Shadows Die Twice",
+      tag: "Hành động",
+      img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/814380/library_600x900.jpg",
+      url: "review.html?game=palworld"
+    },
+    {
+      title: "Red Dead Redemption 2",
+      tag: "Thế giới mở",
+      img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/library_600x900.jpg",
+      url: "review.html?game=palworld"
+    },
+    {
+      title: "God of War Ragnarök",
+      tag: "Phiêu lưu",
+      img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2322010/library_600x900.jpg",
+      url: "review.html?game=palworld"
+    },
+    {
+      title: "Ghost of Tsushima",
+      tag: "Samurai",
+      img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2215430/library_600x900.jpg",
+      url: "review.html?game=palworld"
+    },
+    {
+      title: "Black Myth: Wukong",
+      tag: "Action RPG",
+      img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2358720/library_600x900.jpg",
+      url: "review.html?game=palworld"
+    },
+    {
+      title: "Hades II",
+      tag: "Roguelike",
+      img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145350/library_600x900.jpg",
+      url: "review.html?game=palworld"
+    },
+    {
+      title: "Monster Hunter Wilds",
+      tag: "Săn quái",
+      img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2246340/library_600x900.jpg",
+      url: "review.html?game=palworld"
+    },
+    {
+      title: "Resident Evil 4",
+      tag: "Kinh dị",
+      img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/library_600x900.jpg",
+      url: "review.html?game=palworld"
+    },
+    {
+      title: "Devil May Cry 5",
+      tag: "Chặt chém",
+      img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/601150/library_600x900.jpg",
+      url: "review.html?game=palworld"
+    },
+    {
+      title: "DOOM Eternal",
+      tag: "FPS",
+      img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/782330/library_600x900.jpg",
+      url: "review.html?game=palworld"
+    },
+    {
+      title: "Hollow Knight",
+      tag: "Metroidvania",
+      img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/367520/library_600x900.jpg",
+      url: "review.html?game=palworld"
+    },
+    {
+      title: "Persona 5 Royal",
+      tag: "JRPG",
+      img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1687950/library_600x900.jpg",
+      url: "review.html?game=palworld"
     }
   ],
 
@@ -175,5 +259,65 @@ window.GGWP_DATA = {
       img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg",
       url: "review.html"
     }
+  ],
+
+  esportsMatches: [
+    {
+      id: "vct-rrq-prx",
+      game: "VALORANT",
+      tournament: "VCT Pacific Stage 1 • Chung kết nhánh thắng",
+      status: "LIVE",
+      time: "ĐANG DIỄN RA • BO3",
+      teamA: "Rex Regum Qeon",
+      scoreA: "1",
+      teamB: "Paper Rex",
+      scoreB: "1",
+      highlight: "Crazyguy đang dẫn đầu chỉ số K/D với 24 mạng hạ gục trên bản đồ Ascent."
+    },
+    {
+      id: "vcs-gam-tsw",
+      game: "LMHT",
+      tournament: "VCS Mùa Xuân • Vòng Playoffs",
+      status: "UPCOMING",
+      time: "19:00 HÔM NAY • BO5",
+      teamA: "GAM Esports",
+      scoreA: "-",
+      teamB: "Team Secret Whales",
+      scoreB: "-",
+      highlight: "Trận tái đấu tâm điểm tranh suất tham dự giải đấu quốc tế đầu năm."
+    },
+    {
+      id: "cs2-navi-faze",
+      game: "FPS",
+      tournament: "BLAST Premier • Tứ kết",
+      status: "UPCOMING",
+      time: "21:30 HÔM NAY • BO3",
+      teamA: "NAVI",
+      scoreA: "-",
+      teamB: "FaZe Clan",
+      scoreB: "-",
+      highlight: "Cuộc đối đầu đỉnh cao giữa hai đội hình Counter-Strike 2 giàu thành tích nhất."
+    },
+    {
+      id: "val-t1-geng",
+      game: "VALORANT",
+      tournament: "VCT Pacific • Vòng bảng",
+      status: "FINISHED",
+      time: "ĐÃ KẾT THÚC • BO3",
+      teamA: "T1",
+      scoreA: "1",
+      teamB: "Gen.G",
+      scoreB: "2",
+      highlight: "Gen.G lội ngược dòng ngoạn mục ở lượt thi đấu thứ ba với tỷ số 13-10."
+    }
+  ],
+
+  esportsRankings: [
+    { rank: 1, team: "Paper Rex", game: "VALORANT", record: "12W - 2L", points: 9.6 },
+    { rank: 2, team: "GAM Esports", game: "LMHT", record: "11W - 3L", points: 9.3 },
+    { rank: 3, team: "Rex Regum Qeon", game: "VALORANT", record: "10W - 4L", points: 9.0 },
+    { rank: 4, team: "NAVI", game: "FPS", record: "9W - 3L", points: 8.8 },
+    { rank: 5, team: "Team Secret Whales", game: "LMHT", record: "9W - 5L", points: 8.5 },
+    { rank: 6, team: "Gen.G", game: "VALORANT", record: "8W - 5L", points: 8.2 }
   ]
 };

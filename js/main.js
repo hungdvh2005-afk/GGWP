@@ -5,6 +5,25 @@
   const data = window.GGWP_DATA;
   if (!data) return;
 
+  const AUTH_STORAGE_KEY = "ggwp_auth_user";
+  const VALID_USERNAME = "Manhneruwu";
+  const VALID_PASSWORD = "PhuTho2k10";
+  const DISPLAY_NAME = "Đức Mạnh";
+
+  function getAuthUser() {
+    try {
+      const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function isLoggedIn() {
+    const user = getAuthUser();
+    return Boolean(user && user.username === VALID_USERNAME);
+  }
+
   function applyImageFallback(img, label) {
     if (!img || img.dataset.fallbackApplied === "true") return;
     img.addEventListener("error", () => {
@@ -23,10 +42,15 @@
   function initHeroCarousel() {
     const track = document.getElementById("hero-carousel-track");
     const dotsContainer = document.getElementById("carousel-dots");
-    if (!track || !dotsContainer) return;
+    const viewport = track ? track.closest(".hero-carousel-viewport") : null;
+    if (!track || !dotsContainer || !viewport) return;
 
     const items = data.heroCarousel;
-    track.innerHTML = items
+    // Clone first 7 items at the end so horizontal swipe loops seamlessly back to the start
+    const cloneTail = items.slice(0, 7);
+    const rendered = [...items, ...cloneTail];
+
+    track.innerHTML = rendered
       .map(
         (item) => `
       <a href="${item.url}" class="hero-banner-card" aria-label="${item.title}">
@@ -39,18 +63,60 @@
 
     const dots = Array.from(dotsContainer.querySelectorAll(".carousel-dot"));
 
-    function goToSlide(index) {
+    function getMetrics() {
+      const firstCard = track.querySelector(".hero-banner-card");
+      if (!firstCard) return { step: 0, loopWidth: 0 };
+      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || "12");
+      const cardStep = firstCard.getBoundingClientRect().width + gap;
+      return {
+        cardStep,
+        loopWidth: items.length * cardStep,
+        groupWidth: 7 * cardStep
+      };
+    }
+
+    function updateActiveDot(index) {
       dots.forEach((dot, i) => {
         dot.setAttribute("aria-selected", String(i === index));
       });
-      const shiftPercent = index * 8;
-      track.style.transform = `translateX(-${shiftPercent}%)`;
+    }
+
+    function goToSlide(index) {
+      const { groupWidth } = getMetrics();
+      updateActiveDot(index);
+      viewport.scrollTo({
+        left: index * groupWidth,
+        behavior: "smooth"
+      });
     }
 
     dots.forEach((dot) => {
       dot.addEventListener("click", () => {
         const idx = Number(dot.dataset.slide || 0);
         goToSlide(idx);
+      });
+    });
+
+    let scrollTicking = false;
+    viewport.addEventListener("scroll", () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        scrollTicking = false;
+        const { loopWidth, groupWidth } = getMetrics();
+        if (!loopWidth) return;
+
+        // Infinite loop wrap when swiping past the 21st card into the cloned tail
+        if (viewport.scrollLeft >= loopWidth - 2) {
+          viewport.scrollTo({
+            left: viewport.scrollLeft - loopWidth,
+            behavior: "instant"
+          });
+        }
+
+        const normalized = ((viewport.scrollLeft % loopWidth) + loopWidth) % loopWidth;
+        const activeGroup = Math.min(2, Math.floor((normalized + groupWidth * 0.35) / groupWidth));
+        updateActiveDot(activeGroup);
       });
     });
   }
@@ -97,7 +163,7 @@
     widgets.forEach((widget) => {
       const list = widget.querySelector(".reviews-list");
       const filter = widget.querySelector(".reviews-filter-select");
-      if (!list) return;
+      if (!list || !filter) return;
 
       function renderReviews(category = "ALL") {
         const filtered =
@@ -125,11 +191,9 @@
       }
 
       renderReviews("ALL");
-      if (filter) {
-        filter.addEventListener("change", (e) => {
-          renderReviews(e.target.value);
-        });
-      }
+      filter.addEventListener("change", (e) => {
+        renderReviews(e.target.value);
+      });
     });
   }
 
@@ -152,6 +216,103 @@
       .join("");
 
     container.querySelectorAll("img").forEach((img) => applyImageFallback(img, img.dataset.fallbackLabel));
+  }
+
+  function initEsportsSection() {
+    const matchesList = document.getElementById("esports-matches-list");
+    const rankingsList = document.getElementById("esports-rankings-list");
+    const filterBar = document.getElementById("esports-filter-bar");
+    if (!matchesList || !rankingsList) return;
+
+    const remindedIds = new Set();
+
+    function renderMatches(filterGame = "ALL") {
+      const items =
+        filterGame === "ALL"
+          ? data.esportsMatches
+          : data.esportsMatches.filter((m) => m.game === filterGame);
+
+      matchesList.innerHTML = items
+        .map((m) => {
+          const statusClass =
+            m.status === "LIVE"
+              ? "match-status-badge--live"
+              : m.status === "UPCOMING"
+                ? "match-status-badge--upcoming"
+                : "match-status-badge--finished";
+          const isReminded = remindedIds.has(m.id);
+
+          return `
+          <article class="match-card">
+            <div class="match-meta">
+              <span>${m.tournament}</span>
+              <span class="match-status-badge ${statusClass}">${m.time}</span>
+            </div>
+            <div class="match-teams">
+              <span>${m.teamA}</span>
+              <span class="match-score-pill">${m.scoreA} : ${m.scoreB}</span>
+              <span>${m.teamB}</span>
+            </div>
+            <div class="match-footer">
+              <p class="match-highlight">${m.highlight}</p>
+              ${
+                m.status === "FINISHED"
+                  ? ""
+                  : `<button type="button" class="match-remind-btn" data-match-id="${m.id}" aria-pressed="${isReminded}">${
+                      isReminded ? "Đã đặt nhắc lịch" : "Nhắc tôi"
+                    }</button>`
+              }
+            </div>
+          </article>`;
+        })
+        .join("");
+    }
+
+    rankingsList.innerHTML = data.esportsRankings
+      .map(
+        (r) => `
+      <li class="review-row">
+        <div class="review-row-left">
+          <div class="ranking-rank">#${r.rank}</div>
+          <div class="review-info">
+            <div class="review-title">${r.team}</div>
+            <div class="review-subtitle">${r.game} &middot; ${r.record}</div>
+          </div>
+        </div>
+        <div class="score-badge" style="--score: ${r.points}" aria-label="Điểm sức mạnh ${r.points} trên 10"><span>${r.points}</span></div>
+      </li>`
+      )
+      .join("");
+
+    renderMatches("ALL");
+
+    if (filterBar) {
+      filterBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-esports-filter]");
+        if (!btn) return;
+        const selected = btn.dataset.esportsFilter;
+        filterBar.querySelectorAll("[data-esports-filter]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        renderMatches(selected);
+      });
+    }
+
+    matchesList.addEventListener("click", (e) => {
+      const btn = e.target.closest(".match-remind-btn");
+      if (!btn) return;
+      const id = btn.dataset.matchId;
+      if (!id) return;
+      if (remindedIds.has(id)) {
+        remindedIds.delete(id);
+        btn.setAttribute("aria-pressed", "false");
+        btn.textContent = "Nhắc tôi";
+      } else {
+        remindedIds.add(id);
+        btn.setAttribute("aria-pressed", "true");
+        btn.textContent = "Đã đặt nhắc lịch";
+      }
+    });
   }
 
   function initSearch() {
@@ -201,9 +362,13 @@
     });
   }
 
+  let switchToEsportsView = null;
+  let switchToHomeView = null;
+
   function initNavigationAndSpaViews() {
     const homeView = document.getElementById("home-view");
     const articleView = document.getElementById("article-view");
+    const esportsView = document.getElementById("esports-view");
 
     function setActiveNav(action) {
       document.querySelectorAll(".nav-link[data-nav-action], .mobile-nav-link[data-nav-action]").forEach((link) => {
@@ -216,13 +381,12 @@
     }
 
     function showHomeView({ scrollTarget = null, navAction = "home", pushHistory = true } = {}) {
-      if (homeView && articleView) {
-        homeView.hidden = false;
-        articleView.hidden = true;
-      }
+      if (homeView) homeView.hidden = false;
+      if (articleView) articleView.hidden = true;
+      if (esportsView) esportsView.hidden = true;
       setActiveNav(navAction);
 
-      if (pushHistory && window.location.hash === "#palworld-review") {
+      if (pushHistory && (window.location.hash === "#palworld-review" || window.location.hash === "#esports")) {
         history.pushState({ view: "home" }, "", "index.html");
       }
 
@@ -240,6 +404,7 @@
       if (!homeView || !articleView) return;
       homeView.hidden = true;
       articleView.hidden = false;
+      if (esportsView) esportsView.hidden = true;
       setActiveNav("news");
 
       if (pushHistory) {
@@ -248,15 +413,36 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Handle header / mobile / footer navigation actions
+    function showEsportsView({ pushHistory = true } = {}) {
+      if (!homeView || !esportsView || !isLoggedIn()) return;
+      homeView.hidden = true;
+      if (articleView) articleView.hidden = true;
+      esportsView.hidden = false;
+      setActiveNav("esports");
+
+      if (pushHistory) {
+        history.pushState({ view: "esports" }, "", "#esports");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    switchToEsportsView = showEsportsView;
+    switchToHomeView = showHomeView;
+
     document.addEventListener("click", (e) => {
       const navTrigger = e.target.closest("[data-nav-action]");
       if (navTrigger) {
         const action = navTrigger.dataset.navAction;
 
-        // ESPORTS: keep current state without scrolling or navigating
+        // ESPORTS: locked when logged out; unlocked when logged in
         if (action === "esports") {
           e.preventDefault();
+          if (!isLoggedIn()) return;
+          if (homeView && esportsView) {
+            showEsportsView({ pushHistory: true });
+          } else {
+            window.location.href = "index.html#esports";
+          }
           return;
         }
 
@@ -267,7 +453,6 @@
           } else if (action === "news") {
             showHomeView({ scrollTarget: "#latest-news", navAction: "news" });
           } else if (action === "reviews") {
-            // Scroll to the visible ĐÁNH GIÁ MỚI NHẤT widget
             if (!articleView.hidden) {
               setActiveNav("reviews");
               const target = document.getElementById("article-reviews-widget");
@@ -282,7 +467,6 @@
         return;
       }
 
-      // Handle clicking Palworld Spotlight Banner or in-page article links on index.html
       if (homeView && articleView) {
         const articleTrigger = e.target.closest("[data-open-article], a[href^='review.html']");
         if (articleTrigger) {
@@ -296,20 +480,22 @@
       }
     });
 
-    // Browser Back/Forward support
     if (homeView && articleView) {
       window.addEventListener("popstate", () => {
         if (window.location.hash === "#palworld-review") {
           showArticleView({ pushHistory: false });
+        } else if (window.location.hash === "#esports" && isLoggedIn()) {
+          showEsportsView({ pushHistory: false });
         } else {
           showHomeView({ pushHistory: false });
         }
       });
 
-      // Handle initial URL hash on load
       const hash = window.location.hash;
       if (hash === "#palworld-review") {
         showArticleView({ pushHistory: false });
+      } else if (hash === "#esports" && isLoggedIn()) {
+        showEsportsView({ pushHistory: false });
       } else if (hash === "#latest-news") {
         showHomeView({ scrollTarget: "#latest-news", navAction: "news", pushHistory: false });
       } else if (hash === "#reviews-widget") {
@@ -320,7 +506,7 @@
     }
   }
 
-  function initDialogs() {
+  function initAuthAndDialogs() {
     const menuBtn = document.getElementById("menu-btn");
     const menuDialog = document.getElementById("mobile-nav-dialog");
     const closeMenuBtn = document.getElementById("close-menu-btn");
@@ -342,12 +528,109 @@
     }
 
     const profileBtn = document.getElementById("profile-btn");
+    const profileBtnLabel = document.getElementById("profile-btn-label");
     const profileDialog = document.getElementById("profile-dialog");
     const closeProfileBtn = document.getElementById("close-profile-btn");
+    const dialogTitle = document.getElementById("profile-dialog-title");
+
+    const loginPanel = document.getElementById("auth-login-panel");
+    const registerPanel = document.getElementById("auth-register-panel");
+    const profilePanel = document.getElementById("auth-profile-panel");
+
+    const loginForm = document.getElementById("login-form");
+    const usernameInput = document.getElementById("login-username");
+    const passwordInput = document.getElementById("login-password");
+    const loginError = document.getElementById("login-error");
+
+    const showRegisterBtn = document.getElementById("show-register-btn");
+    const backToLoginBtn = document.getElementById("back-to-login-btn");
+    const logoutBtn = document.getElementById("logout-btn");
+
+    function showDialogPanel(mode) {
+      if (!loginPanel || !registerPanel || !profilePanel) return;
+      loginPanel.hidden = mode !== "login";
+      registerPanel.hidden = mode !== "register";
+      profilePanel.hidden = mode !== "profile";
+      if (dialogTitle) {
+        dialogTitle.textContent =
+          mode === "register" ? "Đăng ký tài khoản" : mode === "profile" ? "Hồ sơ người dùng" : "Đăng nhập GGWP";
+      }
+      if (loginError) {
+        loginError.hidden = true;
+        loginError.textContent = "";
+      }
+    }
+
+    function syncAuthUI() {
+      const loggedIn = isLoggedIn();
+      if (profileBtn && profileBtnLabel) {
+        profileBtn.classList.toggle("profile-btn--logged-in", loggedIn);
+        profileBtnLabel.hidden = !loggedIn;
+        profileBtnLabel.textContent = DISPLAY_NAME;
+        profileBtn.setAttribute("aria-label", loggedIn ? `Tài khoản ${DISPLAY_NAME}` : "Đăng nhập GGWP");
+      }
+      showDialogPanel(loggedIn ? "profile" : "login");
+    }
+
+    syncAuthUI();
 
     if (profileBtn && profileDialog) {
-      profileBtn.addEventListener("click", () => profileDialog.showModal());
-      if (closeProfileBtn) closeProfileBtn.addEventListener("click", () => profileDialog.close());
+      profileBtn.addEventListener("click", () => {
+        showDialogPanel(isLoggedIn() ? "profile" : "login");
+        profileDialog.showModal();
+      });
+      if (closeProfileBtn) {
+        closeProfileBtn.addEventListener("click", () => profileDialog.close());
+      }
+    }
+
+    if (showRegisterBtn) {
+      showRegisterBtn.addEventListener("click", () => showDialogPanel("register"));
+    }
+
+    if (backToLoginBtn) {
+      backToLoginBtn.addEventListener("click", () => showDialogPanel("login"));
+    }
+
+    if (loginForm) {
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const userVal = usernameInput ? usernameInput.value.trim() : "";
+        const passVal = passwordInput ? passwordInput.value : "";
+
+        if (userVal === VALID_USERNAME && passVal === VALID_PASSWORD) {
+          try {
+            localStorage.setItem(
+              AUTH_STORAGE_KEY,
+              JSON.stringify({ username: VALID_USERNAME, displayName: DISPLAY_NAME })
+            );
+          } catch {
+            // Ignore storage errors
+          }
+          loginForm.reset();
+          syncAuthUI();
+          if (profileDialog) profileDialog.close();
+        } else if (loginError) {
+          loginError.textContent = "Tên đăng nhập hoặc mật khẩu không chính xác!";
+          loginError.hidden = false;
+        }
+      });
+    }
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(AUTH_STORAGE_KEY);
+        } catch {
+          // Ignore storage errors
+        }
+        syncAuthUI();
+        if (profileDialog) profileDialog.close();
+        const esportsView = document.getElementById("esports-view");
+        if (esportsView && !esportsView.hidden && switchToHomeView) {
+          switchToHomeView({ navAction: "home", pushHistory: true });
+        }
+      });
     }
   }
 
@@ -373,9 +656,10 @@
     initNewsFeed();
     initReviewsWidget();
     initRelatedNews();
+    initEsportsSection();
     initSearch();
     initNavigationAndSpaViews();
-    initDialogs();
+    initAuthAndDialogs();
     initYouTubeEmbed();
   });
 })();

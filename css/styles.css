@@ -386,6 +386,7 @@
     font-size: 0.95rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    white-space: nowrap;
     color: var(--text-secondary);
     transition: color 0.18s ease;
     padding-inline: 0.15rem;
@@ -534,7 +535,34 @@
     letter-spacing: 0.06em;
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 1120px) {
+    .header-inner {
+      gap: 0.9rem;
+    }
+
+    .brand-logo-img {
+      height: 32px;
+    }
+
+    .nav-list {
+      gap: 1rem;
+    }
+
+    .nav-link {
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+
+    .search-input {
+      width: 155px;
+    }
+
+    .search-input:focus {
+      width: 185px;
+    }
+  }
+
+  @media (max-width: 900px) {
     .primary-nav {
       display: none;
     }
@@ -654,27 +682,36 @@
   }
 
   .hero-carousel-viewport {
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
     position: relative;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .hero-carousel-viewport::-webkit-scrollbar {
+    display: none;
   }
 
   .hero-carousel-track {
+    --carousel-gap: 0.75rem;
+    --visible-cards: 7;
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: calc((100% - 6 * 0.75rem) / 7);
-    gap: 0.75rem;
-    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    grid-auto-columns: calc((100% - (var(--visible-cards) - 1) * var(--carousel-gap)) / var(--visible-cards));
+    gap: var(--carousel-gap);
   }
 
   @media (max-width: 1024px) {
     .hero-carousel-track {
-      grid-auto-columns: calc((100% - 3 * 0.75rem) / 4);
+      --visible-cards: 4;
     }
   }
 
   @media (max-width: 640px) {
     .hero-carousel-track {
-      grid-auto-columns: calc((100% - 1 * 0.75rem) / 2);
+      --visible-cards: 2;
     }
   }
 
@@ -682,6 +719,7 @@
     position: relative;
     display: block;
     aspect-ratio: 11 / 30;
+    scroll-snap-align: start;
     border-radius: 3px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1669,5 +1707,379 @@
     line-height: 1.5;
     color: var(--footer-text);
     font-weight: 600;
+  }
+
+  /* =========================================================
+     AUTH / LOGIN DIALOG & LOGGED-IN PROFILE BUTTON
+     ========================================================= */
+  .icon-btn.profile-btn--logged-in {
+    border-radius: 999px;
+    padding: 0.35rem 0.8rem;
+    gap: 0.45rem;
+    border-color: rgba(0, 212, 255, 0.55);
+    background: rgba(0, 212, 255, 0.12);
+  }
+
+  .profile-btn-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 480px) {
+    .icon-btn.profile-btn--logged-in {
+      padding: 0.3rem 0.55rem;
+    }
+
+    .profile-btn-label {
+      font-size: 0.74rem;
+    }
+  }
+
+  .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  .auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .auth-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .auth-input {
+    width: 100%;
+    padding: 0.62rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #1A1E29;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .auth-input:focus {
+    outline: none;
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.25);
+  }
+
+  .auth-error {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #FF6B81;
+    background: rgba(255, 42, 77, 0.12);
+    border: 1px solid rgba(255, 42, 77, 0.35);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem;
+  }
+
+  .auth-switch-row {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .auth-link-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--neon-blue);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .auth-link-btn:hover {
+    color: #FFFFFF;
+  }
+
+  .auth-register-notice {
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    background: rgba(0, 212, 255, 0.08);
+    border: 1px solid rgba(0, 212, 255, 0.35);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin-bottom: 1.15rem;
+  }
+
+  .auth-profile-card {
+    padding: 0.95rem;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 212, 255, 0.35);
+    margin-bottom: 1rem;
+  }
+
+  .auth-badge {
+    display: inline-block;
+    margin-top: 0.45rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(0, 212, 255, 0.16);
+    border: 1px solid rgba(0, 212, 255, 0.45);
+    color: var(--neon-blue);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .auth-actions-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .btn-secondary-outline {
+    width: 100%;
+    padding: 0.62rem 1.25rem;
+    border: 1px solid rgba(255, 42, 77, 0.55);
+    border-radius: 4px;
+    background: rgba(255, 42, 77, 0.12);
+    color: #FF8095;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .btn-secondary-outline:hover {
+    background: var(--neon-red);
+    color: #FFFFFF;
+  }
+
+  /* =========================================================
+     ESPORTS VIEW (UNLOCKED WHEN LOGGED IN)
+     ========================================================= */
+  #esports-view[hidden] {
+    display: none;
+  }
+
+  .esports-section {
+    padding-block: 2rem 4rem;
+  }
+
+  .esports-hero {
+    position: relative;
+    padding: 2rem 2.25rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(
+      135deg var(--in-oklab),
+      rgba(20, 25, 38, 0.95) 0%,
+      rgba(11, 12, 16, 0.98) 100%
+    );
+    border: 1px solid rgba(0, 212, 255, 0.45);
+    box-shadow: 0 0 28px rgba(0, 212, 255, 0.15);
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .esports-hero::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(to right var(--in-oklab), var(--neon-red), var(--neon-blue));
+  }
+
+  .esports-kicker {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--neon-red);
+    margin-bottom: 0.45rem;
+  }
+
+  .esports-title {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    line-height: 1.15;
+  }
+
+  .esports-subtitle {
+    margin-top: 0.55rem;
+    max-width: 680px;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  .esports-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .esports-filter-btn {
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .esports-filter-btn[aria-pressed="true"] {
+    background: var(--neon-blue);
+    border-color: var(--neon-blue);
+    color: #0B0C10;
+  }
+
+  .esports-matches-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .match-card {
+    padding: 1.15rem 1.25rem;
+    border-radius: var(--radius-md);
+    background: rgba(16, 19, 27, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .match-card:hover {
+    border-color: rgba(0, 212, 255, 0.55);
+  }
+
+  .match-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+  }
+
+  .match-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 4px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .match-status-badge--live {
+    background: rgba(255, 42, 77, 0.2);
+    border: 1px solid var(--neon-red);
+    color: #FF6B81;
+  }
+
+  .match-status-badge--upcoming {
+    background: rgba(0, 212, 255, 0.15);
+    border: 1px solid rgba(0, 212, 255, 0.5);
+    color: var(--neon-blue);
+  }
+
+  .match-status-badge--finished {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-secondary);
+  }
+
+  .match-teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .match-score-pill {
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: #1C212E;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+  }
+
+  .match-footer {
+    margin-top: 0.75rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .match-highlight {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .match-remind-btn {
+    padding: 0.35rem 0.85rem;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 212, 255, 0.5);
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--neon-blue);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .match-remind-btn[aria-pressed="true"] {
+    background: var(--neon-blue);
+    color: #0B0C10;
+  }
+
+  .ranking-rank {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background: rgba(255, 42, 77, 0.15);
+    border: 1px solid rgba(255, 42, 77, 0.5);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    flex-shrink: 0;
   }
 }

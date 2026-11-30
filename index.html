@@ -40,11 +40,12 @@
           <div id="search-results" class="search-results-popover" hidden role="region" aria-label="Kết quả tìm kiếm"></div>
         </div>
 
-        <button type="button" class="icon-btn" id="profile-btn" aria-label="Hồ sơ người dùng">
+        <button type="button" class="icon-btn" id="profile-btn" aria-label="Đăng nhập hoặc hồ sơ người dùng">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="8" r="4"/>
             <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/>
           </svg>
+          <span id="profile-btn-label" class="profile-btn-label" hidden>Đức Mạnh</span>
         </button>
 
         <button type="button" class="icon-btn hamburger-btn" id="menu-btn" aria-label="Mở menu điều hướng" aria-controls="mobile-nav-dialog" aria-expanded="false">
@@ -356,6 +357,46 @@
         <img src="images/4_anh_lon_tin_tuc/con_cho_cuoi_trang.png" alt="">
       </div>
     </div>
+
+    <!-- ==================== VIEW 3: ESPORTS ARENA (UNLOCKED WHEN LOGGED IN) ==================== -->
+    <div id="esports-view" hidden>
+      <section class="container esports-section" aria-labelledby="esports-arena-title">
+        <div class="esports-hero">
+          <span class="esports-kicker">GGWP ESPORTS ARENA &bull; ĐỘC QUYỀN THÀNH VIÊN</span>
+          <h1 class="esports-title" id="esports-arena-title">GIẢI ĐẤU, LỊCH THI ĐẤU &amp; BẢNG XẾP HẠNG</h1>
+          <p class="esports-subtitle">
+            Cập nhật trực tiếp diễn biến các giải đấu Valorant, Liên Minh Huyền Thoại và FPS hàng đầu khu vực cùng bảng xếp hạng sức mạnh đội tuyển do GGWP bình chọn.
+          </p>
+        </div>
+
+        <div class="esports-filter-bar" id="esports-filter-bar" role="group" aria-label="Lọc trận đấu Esports theo tựa game">
+          <button type="button" class="esports-filter-btn" data-esports-filter="ALL" aria-pressed="true">TẤT CẢ</button>
+          <button type="button" class="esports-filter-btn" data-esports-filter="VALORANT" aria-pressed="false">VALORANT</button>
+          <button type="button" class="esports-filter-btn" data-esports-filter="LMHT" aria-pressed="false">LMHT</button>
+          <button type="button" class="esports-filter-btn" data-esports-filter="FPS" aria-pressed="false">FPS</button>
+        </div>
+
+        <div class="asymmetric-grid">
+          <div>
+            <h2 class="section-heading">LỊCH THI ĐẤU &amp; KẾT QUẢ</h2>
+            <div class="esports-matches-list" id="esports-matches-list">
+              <!-- Populated by js/main.js -->
+            </div>
+          </div>
+
+          <aside class="sidebar-column" aria-label="Bảng xếp hạng đội tuyển Esports">
+            <section class="reviews-widget" aria-labelledby="esports-rankings-title">
+              <div class="reviews-widget-header">
+                <h2 class="reviews-widget-title" id="esports-rankings-title">BXH ĐỘI TUYỂN</h2>
+              </div>
+              <ul class="reviews-list" id="esports-rankings-list">
+                <!-- Populated by js/main.js -->
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </div>
   </main>
 
   <!-- HIGH-CONTRAST SOLID WHITE FOOTER -->
@@ -430,16 +471,51 @@
     </nav>
   </dialog>
 
-  <!-- User Profile Dialog -->
+  <!-- Login / Register / User Profile Dialog -->
   <dialog id="profile-dialog" class="ggwp-dialog" aria-labelledby="profile-dialog-title">
     <div class="dialog-header">
-      <h2 id="profile-dialog-title" class="dialog-title">Hồ sơ người chơi</h2>
-      <button type="button" class="dialog-close" id="close-profile-btn" aria-label="Đóng hồ sơ">&times;</button>
+      <h2 id="profile-dialog-title" class="dialog-title">Đăng nhập GGWP</h2>
+      <button type="button" class="dialog-close" id="close-profile-btn" aria-label="Đóng cửa sổ">&times;</button>
     </div>
-    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
-      Đang đăng nhập với tên <strong style="color: var(--neon-blue);">CyberScout_VN</strong> &middot; Cấp bậc: Biên tập viên
-    </p>
-    <a href="#palworld-review" class="load-more-btn" data-open-article="palworld" style="display: block; text-align: center; margin-top: 0;">XEM ĐÁNH GIÁ MỚI NHẤT</a>
+
+    <!-- Panel 1: Login Form -->
+    <div id="auth-login-panel">
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="auth-field">
+          <label for="login-username" class="auth-label">Tên đăng nhập</label>
+          <input id="login-username" class="auth-input" type="text" placeholder="Nhập tên đăng nhập..." autocomplete="username" required>
+        </div>
+        <div class="auth-field">
+          <label for="login-password" class="auth-label">Mật khẩu</label>
+          <input id="login-password" class="auth-input" type="password" placeholder="Nhập mật khẩu..." autocomplete="current-password" required>
+        </div>
+        <div id="login-error" class="auth-error" hidden role="alert"></div>
+        <button type="submit" class="load-more-btn" style="margin-top: 0.25rem;">ĐĂNG NHẬP</button>
+      </form>
+      <div class="auth-switch-row">
+        Chưa có tài khoản? <button type="button" id="show-register-btn" class="auth-link-btn">Đăng kí ngay</button>
+      </div>
+    </div>
+
+    <!-- Panel 2: Register Notice -->
+    <div id="auth-register-panel" hidden>
+      <div class="auth-register-notice">
+        GGWP chưa hỗ trợ người dùng tự đăng kí, vui lòng liên hệ bộ phận phát triển để có thể truy cập sớm nhất!
+      </div>
+      <button type="button" id="back-to-login-btn" class="load-more-btn" style="margin-top: 0;">QUAY LẠI ĐĂNG NHẬP</button>
+    </div>
+
+    <!-- Panel 3: Logged-in Profile -->
+    <div id="auth-profile-panel" hidden>
+      <div class="auth-profile-card">
+        <div style="font-size: 1.05rem; font-weight: 800; color: var(--text-primary);">Đức Mạnh</div>
+        <div style="font-size: 0.8rem; color: var(--text-secondary);">@Manhneruwu</div>
+        <span class="auth-badge">Đã mở khóa toàn bộ tính năng &amp; Esports</span>
+      </div>
+      <div class="auth-actions-stack">
+        <button type="button" id="logout-btn" class="btn-secondary-outline">ĐĂNG XUẤT</button>
+      </div>
+    </div>
   </dialog>
 
   <script src="js/data.js"></script>
