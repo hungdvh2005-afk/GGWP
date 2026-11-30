@@ -15,17 +15,17 @@
   <!-- STICKY HEADER -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand-logo" aria-label="Trang chủ GGWP">
+      <a href="index.html" class="brand-logo" data-nav-action="home" aria-label="Trang chủ GGWP">
         <img src="images/Logo.png" alt="GGWP" class="brand-logo-img">
       </a>
 
       <nav class="primary-nav" aria-label="Điều hướng chính">
         <ul class="nav-list">
-          <li><a href="index.html" class="nav-link" aria-current="page">TRANG CHỦ</a></li>
-          <li><a href="#latest-news" class="nav-link">TIN TỨC</a></li>
-          <li><a href="review.html" class="nav-link">ĐÁNH GIÁ</a></li>
-          <li><a href="#esports" class="nav-link">ESPORTS</a></li>
-          <li><a href="#explore" class="nav-link">KHÁM PHÁ</a></li>
+          <li><a href="#home-view" class="nav-link" data-nav-action="home" aria-current="page">TRANG CHỦ</a></li>
+          <li><a href="#latest-news" class="nav-link" data-nav-action="news">TIN TỨC</a></li>
+          <li><a href="#reviews-widget" class="nav-link" data-nav-action="reviews">ĐÁNH GIÁ</a></li>
+          <li><a href="#esports" class="nav-link" data-nav-action="esports">ESPORTS</a></li>
+          <li><a href="#explore" class="nav-link" data-nav-action="explore">KHÁM PHÁ</a></li>
         </ul>
       </nav>
 
@@ -57,157 +57,323 @@
   </header>
 
   <main id="main-content" tabindex="-1">
-    <h1 class="visually-hidden">GGWP - Cổng Tin Tức, Đánh Giá Game và Esports</h1>
+    <!-- ==================== VIEW 1: HOMEPAGE ==================== -->
+    <div id="home-view">
+      <h1 class="visually-hidden">GGWP - Cổng Tin Tức, Đánh Giá Game và Esports</h1>
 
-    <!-- HERO CAROUSEL (7 TALL VERTICAL GAME ARTWORK BANNERS) -->
-    <section class="hero-carousel-section container" aria-label="Game nổi bật">
-      <div class="hero-carousel-viewport">
-        <div class="hero-carousel-track" id="hero-carousel-track">
-          <!-- Populated by js/main.js -->
-        </div>
-      </div>
-      <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Phân trang băng chuyền">
-        <button type="button" class="carousel-dot" role="tab" aria-selected="true" aria-label="Trang 1" data-slide="0"></button>
-        <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Trang 2" data-slide="1"></button>
-        <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Trang 3" data-slide="2"></button>
-      </div>
-    </section>
-
-    <!-- FEATURED NEWS GRID (65% LEFT / 35% RIGHT) -->
-    <section class="featured-section container" aria-label="Tin nổi bật">
-      <div class="asymmetric-grid">
-        <!-- Primary 16:9 Featured Card -->
-        <article>
-          <a href="review.html" class="featured-primary-card">
-            <div class="featured-primary-media">
-              <img
-                src="images/3_anh_sau/anh_to_ben_trai.jpg"
-                alt="Final Fantasy VII Rebirth"
-                data-fallback-label="FFVII REBIRTH"
-              >
-            </div>
-            <h2 class="featured-primary-title">KHI CHƠI GAME VÀ HỌC NGOẠI NGỮ CÓ TIẾNG NÓI CHUNG</h2>
-            <p class="featured-primary-excerpt">
-              Từ những đoạn hội thoại RPG phân nhánh đến các pha giao tiếp chiến thuật tốc độ cao, game cốt truyện giúp người chơi rèn phản xạ nghe hiểu và vốn từ tự nhiên nhanh hơn nhiều so với cách học truyền thống.
-            </p>
-          </a>
-        </article>
-
-        <!-- 2 Stacked Secondary News Cards -->
-        <div class="featured-secondary-stack">
-          <article>
-            <a href="review.html" class="featured-secondary-card">
-              <div class="featured-secondary-media">
-                <img
-                  src="images/3_anh_sau/anh_nho_01_phai.jpg"
-                  alt="Cyberpunk 2077"
-                  data-fallback-label="CYBERPUNK 2077"
-                >
-              </div>
-              <h2 class="featured-secondary-title">ĐỪNG CÔNG BỐ GAME SỚM QUÁ!</h2>
-            </a>
-          </article>
-
-          <article>
-            <a href="review.html" class="featured-secondary-card">
-              <div class="featured-secondary-media">
-                <img
-                  src="images/3_anh_sau/anh_nho_02_phai.jpg"
-                  alt="The Last of Us"
-                  data-fallback-label="THE LAST OF US"
-                >
-              </div>
-              <h2 class="featured-secondary-title">THE LAST OF US ĐÃ THAY ĐỔI NHƯ THẾ NÀO?</h2>
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <div class="container">
-      <div class="neon-line-divider" aria-hidden="true"></div>
-    </div>
-
-    <!-- LATEST NEWS SECTION (65% FEED / 35% REVIEWS SIDEBAR) -->
-    <section class="container" id="latest-news" aria-labelledby="latest-news-heading">
-      <div class="asymmetric-grid">
-        <!-- Left Column: News Feed -->
-        <div>
-          <h2 class="section-heading" id="latest-news-heading">TIN TỨC MỚI NHẤT</h2>
-
-          <!-- Spotlight Highlight Card -->
-          <a href="review.html" class="spotlight-card" aria-label="Đánh giá nổi bật Palworld">
-            <img
-              class="spotlight-banner-img"
-              src="images/anh_tin_tuc_moi_nhat/anh_tin_tuc_moi_nhat.png"
-              alt="Palworld - Cơn sốt chưa hoàn hảo"
-              data-fallback-label="PALWORLD"
-            >
-          </a>
-
-          <!-- Vertical News List (4 Articles) -->
-          <div class="news-feed-list" id="news-feed-list">
+      <!-- HERO CAROUSEL (7 TALL VERTICAL GAME ARTWORK BANNERS) -->
+      <section class="hero-carousel-section container" aria-label="Game nổi bật">
+        <div class="hero-carousel-viewport">
+          <div class="hero-carousel-track" id="hero-carousel-track">
             <!-- Populated by js/main.js -->
           </div>
-
-          <button type="button" class="load-more-btn" id="load-more-btn">XEM THÊM</button>
         </div>
+        <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Phân trang băng chuyền">
+          <button type="button" class="carousel-dot" role="tab" aria-selected="true" aria-label="Trang 1" data-slide="0"></button>
+          <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Trang 2" data-slide="1"></button>
+          <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Trang 3" data-slide="2"></button>
+        </div>
+      </section>
 
-        <!-- Right Column: LATEST REVIEWS Leaderboard Widget -->
-        <aside class="sidebar-column" aria-label="Bảng điểm đánh giá mới nhất">
-          <section class="reviews-widget" aria-labelledby="reviews-widget-title">
-            <div class="reviews-widget-header">
-              <h2 class="reviews-widget-title" id="reviews-widget-title">ĐÁNH GIÁ MỚI NHẤT</h2>
-              <label for="reviews-category-filter" class="visually-hidden">Lọc đánh giá theo thể loại</label>
-              <select id="reviews-category-filter" class="reviews-filter-select">
-                <option value="ALL">TẤT CẢ</option>
-                <option value="RPG">RPG</option>
-                <option value="ACTION">HÀNH ĐỘNG</option>
-                <option value="FPS">FPS</option>
-                <option value="STRATEGY">CHIẾN THUẬT</option>
-                <option value="INDIE">INDIE</option>
-              </select>
-            </div>
-            <ul class="reviews-list" id="reviews-list">
+      <!-- FEATURED NEWS GRID (65% LEFT / 35% RIGHT) -->
+      <section class="featured-section container" aria-label="Tin nổi bật">
+        <div class="asymmetric-grid">
+          <!-- Primary 16:9 Featured Card -->
+          <article>
+            <a href="review.html" class="featured-primary-card" data-open-article="palworld">
+              <div class="featured-primary-media">
+                <img
+                  src="images/3_anh_sau/anh_to_ben_trai.jpg"
+                  alt="Final Fantasy VII Rebirth"
+                  data-fallback-label="FFVII REBIRTH"
+                >
+              </div>
+              <h2 class="featured-primary-title">KHI CHƠI GAME VÀ HỌC NGOẠI NGỮ CÓ TIẾNG NÓI CHUNG</h2>
+              <p class="featured-primary-excerpt">
+                Từ những đoạn hội thoại RPG phân nhánh đến các pha giao tiếp chiến thuật tốc độ cao, game cốt truyện giúp người chơi rèn phản xạ nghe hiểu và vốn từ tự nhiên nhanh hơn nhiều so với cách học truyền thống.
+              </p>
+            </a>
+          </article>
+
+          <!-- 2 Stacked Secondary News Cards -->
+          <div class="featured-secondary-stack">
+            <article>
+              <a href="review.html" class="featured-secondary-card" data-open-article="palworld">
+                <div class="featured-secondary-media">
+                  <img
+                    src="images/3_anh_sau/anh_nho_01_phai.jpg"
+                    alt="Cyberpunk 2077"
+                    data-fallback-label="CYBERPUNK 2077"
+                  >
+                </div>
+                <h2 class="featured-secondary-title">ĐỪNG CÔNG BỐ GAME SỚM QUÁ!</h2>
+              </a>
+            </article>
+
+            <article>
+              <a href="review.html" class="featured-secondary-card" data-open-article="palworld">
+                <div class="featured-secondary-media">
+                  <img
+                    src="images/3_anh_sau/anh_nho_02_phai.jpg"
+                    alt="The Last of Us"
+                    data-fallback-label="THE LAST OF US"
+                  >
+                </div>
+                <h2 class="featured-secondary-title">THE LAST OF US ĐÃ THAY ĐỔI NHƯ THẾ NÀO?</h2>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="neon-line-divider" aria-hidden="true"></div>
+      </div>
+
+      <!-- LATEST NEWS SECTION (65% FEED / 35% REVIEWS SIDEBAR) -->
+      <section class="container" id="latest-news" aria-labelledby="latest-news-heading">
+        <div class="asymmetric-grid">
+          <!-- Left Column: News Feed -->
+          <div>
+            <h2 class="section-heading" id="latest-news-heading">TIN TỨC MỚI NHẤT</h2>
+
+            <!-- Spotlight Highlight Card (Switches in-place to Article/Review view) -->
+            <a href="#palworld-review" class="spotlight-card" data-open-article="palworld" aria-label="Đánh giá nổi bật Palworld">
+              <img
+                class="spotlight-banner-img"
+                src="images/anh_tin_tuc_moi_nhat/anh_tin_tuc_moi_nhat.png"
+                alt="Palworld - Cơn sốt chưa hoàn hảo"
+                data-fallback-label="PALWORLD"
+              >
+            </a>
+
+            <!-- Vertical News List (4 Articles) -->
+            <div class="news-feed-list" id="news-feed-list">
               <!-- Populated by js/main.js -->
-            </ul>
-          </section>
-        </aside>
-      </div>
-    </section>
+            </div>
 
-    <!-- BOTTOM SPOTLIGHT BANNER -->
-    <section class="bottom-spotlight container" id="explore" aria-labelledby="bottom-spotlight-title">
-      <div class="bottom-spotlight-media">
+            <button type="button" class="load-more-btn" id="load-more-btn">XEM THÊM</button>
+          </div>
+
+          <!-- Right Column: LATEST REVIEWS Leaderboard Widget -->
+          <aside class="sidebar-column" aria-label="Bảng điểm đánh giá mới nhất">
+            <section class="reviews-widget" id="reviews-widget" aria-labelledby="reviews-widget-title">
+              <div class="reviews-widget-header">
+                <h2 class="reviews-widget-title" id="reviews-widget-title">ĐÁNH GIÁ MỚI NHẤT</h2>
+                <label for="reviews-category-filter" class="visually-hidden">Lọc đánh giá theo thể loại</label>
+                <select id="reviews-category-filter" class="reviews-filter-select">
+                  <option value="ALL">TẤT CẢ</option>
+                  <option value="RPG">RPG</option>
+                  <option value="ACTION">HÀNH ĐỘNG</option>
+                  <option value="FPS">FPS</option>
+                  <option value="STRATEGY">CHIẾN THUẬT</option>
+                  <option value="INDIE">INDIE</option>
+                </select>
+              </div>
+              <ul class="reviews-list" id="reviews-list">
+                <!-- Populated by js/main.js -->
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- BOTTOM SPOTLIGHT BANNER -->
+      <section class="bottom-spotlight container" id="explore" aria-labelledby="bottom-spotlight-title">
+        <div class="bottom-spotlight-media">
+          <img
+            src="images/anh_cuoi_trang_chu/anh_cuoi_trang_chu.jpg"
+            alt="Kingdom Come: Deliverance II"
+            data-fallback-label="KINGDOM COME: DELIVERANCE II"
+          >
+        </div>
+        <h2 class="bottom-spotlight-title" id="bottom-spotlight-title">BẢN HÙNG CA LÃNG DU XỨ BOHEMIA</h2>
+        <p class="bottom-spotlight-desc">
+          Bước chân vào vùng đất Bohemia thế kỷ 15 trong vai Henry xứ Skalitz ở tựa game nhập vai trung cổ hoành tráng, nơi từng màn đấu kiếm, thương lượng nơi quán rượu và những trận phục kích giữa rừng sâu đều để lại hậu quả thực thụ. Warhorse Studios mang đến trải nghiệm chân thực đầy gai góc, vinh quang và phản kháng.
+        </p>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 2: PALWORLD ARTICLE / REVIEW DETAIL ==================== -->
+    <div id="article-view" hidden>
+      <!-- FULL-WIDTH HERO BANNER WITH SMOOTH BOTTOM GRADIENT FADE -->
+      <section class="review-hero" aria-label="Ảnh bìa Palworld">
         <img
-          src="images/anh_cuoi_trang_chu/anh_cuoi_trang_chu.jpg"
-          alt="Kingdom Come: Deliverance II"
-          data-fallback-label="KINGDOM COME: DELIVERANCE II"
+          src="images/4_anh_lon_tin_tuc/anh_banner_tin_tuc.jpg"
+          alt="Ảnh bìa thế giới mở Palworld"
+          data-fallback-label="PALWORLD"
         >
+      </section>
+
+      <!-- ASYMMETRIC 2-COLUMN LAYOUT (65% ARTICLE BODY / 35% SIDEBAR) -->
+      <div class="container article-layout">
+        <div class="asymmetric-grid">
+          <!-- LEFT COLUMN: ARTICLE BODY -->
+          <article>
+            <div class="article-header-block">
+              <h1 class="article-game-logo">PALWORLD</h1>
+              <svg class="article-header-mascot" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="40" cy="44" r="24" fill="#FFE047" stroke="#0B0C10" stroke-width="3"/>
+                <path d="M22 28 L16 8 L34 22 Z" fill="#1C1F2B" stroke="#FFE047" stroke-width="2.5"/>
+                <path d="M58 28 L64 8 L46 22 Z" fill="#1C1F2B" stroke="#FFE047" stroke-width="2.5"/>
+                <circle cx="32" cy="41" r="4.5" fill="#0B0C10"/>
+                <circle cx="48" cy="41" r="4.5" fill="#0B0C10"/>
+                <circle cx="33" cy="39.5" r="1.5" fill="#00D4FF"/>
+                <circle cx="49" cy="39.5" r="1.5" fill="#00D4FF"/>
+                <path d="M34 51 Q40 56 46 51" fill="none" stroke="#0B0C10" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h2 class="article-subtitle">&ldquo;CƠN SỐT&rdquo; CHƯA HOÀN HẢO!</h2>
+
+            <div class="article-prose">
+              <p>
+                Ngoài chức năng kể trên, khi Palbox được xây dựng tại một điểm bất kỳ, nó sẽ tạo ra một vòng tròn bao bọc lấy không gian xung quanh được gọi là &ldquo;vùng căn cứ&rdquo;. Những công trình được xây dựng trong vùng này sẽ không đột ngột biến mất sau một thời gian như các công trình thông thường, đồng thời người chơi có thể sử dụng tài nguyên chứa trong bất kỳ hòm hay rương nào của căn cứ để xây dựng và chế tạo mà không cần mang vác nặng nề như trong Minecraft.
+              </p>
+              <p>
+                Điều đặc biệt nằm ở chỗ, Pal từng bắt được để làm lao động cùng khi cho căn cứ. Level Palbox càng cao, vùng căn cứ càng mở rộng, số lượng lao động có thể sử dụng cùng lúc càng nhiều (tối đa lên đến 15 Pal), kết hợp với việc nâng cấp công nghệ để tự động hóa toàn bộ dây chuyền sản xuất.
+              </p>
+            </div>
+
+            <!-- EMBEDDED YOUTUBE VIDEO PLAYER WITH CORNER STICKERS -->
+            <div class="media-frame-wrapper">
+              <svg class="sticker-accent sticker-top-left" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="40" cy="42" r="22" fill="#FFE047" stroke="#0B0C10" stroke-width="3"/>
+                <path d="M23 26 L16 8 L35 21 Z" fill="#181B24" stroke="#FFE047" stroke-width="2.5"/>
+                <path d="M57 26 L64 8 L45 21 Z" fill="#181B24" stroke="#FFE047" stroke-width="2.5"/>
+                <circle cx="33" cy="40" r="4" fill="#0B0C10"/>
+                <circle cx="47" cy="40" r="4" fill="#0B0C10"/>
+                <path d="M35 49 Q40 54 45 49" fill="none" stroke="#0B0C10" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+
+              <div class="media-frame" id="yt-player-frame">
+                <img
+                  src="images/4_anh_lon_tin_tuc/anh_01.jpg"
+                  alt="Ảnh thu nhỏ trailer chính thức Palworld"
+                  data-fallback-label="TRAILER PALWORLD"
+                >
+                <button
+                  type="button"
+                  class="video-play-btn"
+                  id="yt-play-btn"
+                  aria-label="Phát trailer chính thức Palworld trên YouTube"
+                  data-youtube-id="EY6P2N9k5sM"
+                >
+                  <span class="yt-play-pill" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="article-prose">
+              <p>
+                Lối chiến đấu kết hợp nhuần nhuyễn giữa bắn súng góc nhìn thứ ba và kỹ năng nguyên tố của các Pal. Việc luân chuyển giữa thú cưỡi bay để trinh sát trên không và đồng đội hỏa lực hạng nặng trong các trận đánh trùm tạo nên nhịp độ cực kỳ cuốn hút, dù AI tìm đường đôi khi vẫn vướng ở những sườn dốc hiểm trở.
+              </p>
+              <p>
+                Với các bản cập nhật lớn bổ sung raid boss cuối game, máy chủ chuyên dụng ổn định hơn và loạt bản thiết kế vũ khí cấp cao, tựa game sinh tồn của Pocketpair vẫn liên tục tiến hóa — dù sự đa dạng của hầm ngục và cân bằng giai đoạn cuối vẫn cần thêm thời gian hoàn thiện.
+              </p>
+            </div>
+
+            <!-- LARGE IN-GAME SCREENSHOT 1 WITH CORNER STICKER -->
+            <div class="media-frame-wrapper">
+              <svg class="sticker-accent sticker-top-right" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="40" cy="44" r="23" fill="#4CC9F0" stroke="#0B0C10" stroke-width="3"/>
+                <ellipse cx="40" cy="51" rx="14" ry="10" fill="#CAF0F8"/>
+                <circle cx="32" cy="39" r="4" fill="#0B0C10"/>
+                <circle cx="48" cy="39" r="4" fill="#0B0C10"/>
+                <polygon points="36,46 44,46 40,51" fill="#FFB703"/>
+              </svg>
+              <figure class="media-frame">
+                <img
+                  src="images/4_anh_lon_tin_tuc/anh_02.jpg"
+                  alt="Chiến đấu ngoài thực địa cùng các Pal trong Palworld"
+                  data-fallback-label="CHIẾN ĐẤU TRONG GAME"
+                >
+              </figure>
+            </div>
+
+            <div class="article-prose">
+              <p>
+                Chế độ chơi mạng co-op cùng bang hội nâng tầm trải nghiệm lên rất nhiều. Việc phối hợp xây dựng trang trại nhân giống, chia sẻ tượng dịch chuyển và phòng thủ trước các đợt tập kích ban đêm biến những giờ cày tài nguyên trở thành khoảnh khắc đáng nhớ cùng bạn bè.
+              </p>
+            </div>
+
+            <!-- LARGE IN-GAME SCREENSHOT 2 WITH CORNER STICKERS -->
+            <div class="media-frame-wrapper">
+              <svg class="sticker-accent sticker-bottom-left" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="40" cy="44" r="23" fill="#F4A261" stroke="#0B0C10" stroke-width="3"/>
+                <path d="M26 24 L20 10 L35 20 Z" fill="#E76F51" stroke="#0B0C10" stroke-width="2.5"/>
+                <path d="M54 24 L60 10 L45 20 Z" fill="#E76F51" stroke="#0B0C10" stroke-width="2.5"/>
+                <circle cx="32" cy="42" r="4" fill="#0B0C10"/>
+                <circle cx="48" cy="42" r="4" fill="#0B0C10"/>
+                <path d="M35 51 Q40 55 45 51" fill="none" stroke="#0B0C10" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <figure class="media-frame">
+                <img
+                  src="images/4_anh_lon_tin_tuc/anh_03.jpg"
+                  alt="Các Pal tập trung trong khu căn cứ Palworld"
+                  data-fallback-label="XÂY DỰNG CĂN CỨ"
+                >
+              </figure>
+            </div>
+          </article>
+
+          <!-- RIGHT COLUMN: SIDEBAR -->
+          <aside class="sidebar-column" aria-label="Đánh giá và tin liên quan">
+            <section class="reviews-widget" id="article-reviews-widget" aria-labelledby="article-reviews-title">
+              <div class="reviews-widget-header">
+                <h2 class="reviews-widget-title" id="article-reviews-title">ĐÁNH GIÁ MỚI NHẤT</h2>
+                <label for="article-reviews-category-filter" class="visually-hidden">Lọc đánh giá theo thể loại</label>
+                <select id="article-reviews-category-filter" class="reviews-filter-select">
+                  <option value="ALL">TẤT CẢ</option>
+                  <option value="RPG">RPG</option>
+                  <option value="ACTION">HÀNH ĐỘNG</option>
+                  <option value="FPS">FPS</option>
+                  <option value="STRATEGY">CHIẾN THUẬT</option>
+                  <option value="INDIE">INDIE</option>
+                </select>
+              </div>
+              <ul class="reviews-list" id="article-reviews-list">
+                <!-- Populated by js/main.js -->
+              </ul>
+            </section>
+
+            <!-- RELATED NEWS LIST (4 COMPACT HORIZONTAL CARDS) -->
+            <section aria-labelledby="related-news-heading">
+              <h2 class="visually-hidden" id="related-news-heading">Tin tức liên quan</h2>
+              <div class="related-news-list" id="related-news-list">
+                <!-- Populated by js/main.js -->
+              </div>
+            </section>
+          </aside>
+        </div>
       </div>
-      <h2 class="bottom-spotlight-title" id="bottom-spotlight-title">BẢN HÙNG CA LÃNG DU XỨ BOHEMIA</h2>
-      <p class="bottom-spotlight-desc">
-        Bước chân vào vùng đất Bohemia thế kỷ 15 trong vai Henry xứ Skalitz ở tựa game nhập vai trung cổ hoành tráng, nơi từng màn đấu kiếm, thương lượng nơi quán rượu và những trận phục kích giữa rừng sâu đều để lại hậu quả thực thụ. Warhorse Studios mang đến trải nghiệm chân thực đầy gai góc, vinh quang và phản kháng.
-      </p>
-    </section>
+
+      <!-- BOTTOM RIGHT CHARACTER ILLUSTRATION (FLUSH TO VIEWPORT RIGHT & FOOTER TOP) -->
+      <div class="sidebar-character-accent" aria-hidden="true">
+        <img src="images/4_anh_lon_tin_tuc/con_cho_cuoi_trang.png" alt="">
+      </div>
+    </div>
   </main>
 
   <!-- HIGH-CONTRAST SOLID WHITE FOOTER -->
-  <footer class="site-footer" id="esports">
+  <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-logo">
-        <a href="index.html" class="brand-logo" aria-label="Trang chủ GGWP">
+        <a href="index.html" class="brand-logo" data-nav-action="home" aria-label="Trang chủ GGWP">
           <img src="images/Logo.png" alt="GGWP" class="brand-logo-img footer-logo-img">
         </a>
       </div>
 
       <div>
         <nav class="footer-nav" aria-label="Điều hướng chân trang">
-          <a href="#main-content">Giới thiệu</a>
-          <a href="review.html">Đánh giá</a>
-          <a href="#esports">Esports</a>
-          <a href="#latest-news">Sự kiện</a>
-          <a href="#explore">Thêm</a>
+          <a href="#home-view" data-nav-action="home">Giới thiệu</a>
+          <a href="#reviews-widget" data-nav-action="reviews">Đánh giá</a>
+          <a href="#esports" data-nav-action="esports">Esports</a>
+          <a href="#latest-news" data-nav-action="news">Sự kiện</a>
+          <a href="#explore" data-nav-action="explore">Thêm</a>
         </nav>
 
         <p class="footer-disclaimer">
@@ -255,11 +421,11 @@
     </div>
     <nav aria-label="Điều hướng di động">
       <ul class="mobile-nav-list">
-        <li><a href="index.html" class="mobile-nav-link" aria-current="page">TRANG CHỦ</a></li>
-        <li><a href="#latest-news" class="mobile-nav-link">TIN TỨC</a></li>
-        <li><a href="review.html" class="mobile-nav-link">ĐÁNH GIÁ</a></li>
-        <li><a href="#esports" class="mobile-nav-link">ESPORTS</a></li>
-        <li><a href="#explore" class="mobile-nav-link">KHÁM PHÁ</a></li>
+        <li><a href="#home-view" class="mobile-nav-link" data-nav-action="home" aria-current="page">TRANG CHỦ</a></li>
+        <li><a href="#latest-news" class="mobile-nav-link" data-nav-action="news">TIN TỨC</a></li>
+        <li><a href="#reviews-widget" class="mobile-nav-link" data-nav-action="reviews">ĐÁNH GIÁ</a></li>
+        <li><a href="#esports" class="mobile-nav-link" data-nav-action="esports">ESPORTS</a></li>
+        <li><a href="#explore" class="mobile-nav-link" data-nav-action="explore">KHÁM PHÁ</a></li>
       </ul>
     </nav>
   </dialog>
@@ -273,7 +439,7 @@
     <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
       Đang đăng nhập với tên <strong style="color: var(--neon-blue);">CyberScout_VN</strong> &middot; Cấp bậc: Biên tập viên
     </p>
-    <a href="review.html" class="load-more-btn" style="display: block; text-align: center; margin-top: 0;">XEM ĐÁNH GIÁ MỚI NHẤT</a>
+    <a href="#palworld-review" class="load-more-btn" data-open-article="palworld" style="display: block; text-align: center; margin-top: 0;">XEM ĐÁNH GIÁ MỚI NHẤT</a>
   </dialog>
 
   <script src="js/data.js"></script>

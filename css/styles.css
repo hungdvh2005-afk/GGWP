@@ -123,7 +123,7 @@
     line-height: 1.6;
     color: var(--text-primary);
     background-color: transparent;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body::before {
@@ -135,7 +135,7 @@
     background-size: 100% auto;
     background-repeat: repeat-y;
     background-position: top center;
-    opacity: 0.7;
+    opacity: 0.45;
     pointer-events: none;
   }
 
@@ -143,6 +143,18 @@
     flex: 1;
     position: relative;
     z-index: 1;
+  }
+
+  #home-view[hidden],
+  #article-view[hidden] {
+    display: none;
+  }
+
+  #latest-news,
+  #reviews-widget,
+  #explore,
+  .reviews-widget {
+    scroll-margin-top: calc(var(--header-height) + 18px);
   }
 
   /* High-contrast accessible focus ring */
@@ -1147,18 +1159,35 @@
   }
 
   .score-badge {
-    width: 36px;
-    height: 36px;
+    position: relative;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    border: 2.5px solid var(--neon-red);
+    background: conic-gradient(
+      var(--neon-red) calc(var(--score, 8) * 10%),
+      rgba(255, 255, 255, 0.45) 0%
+    );
     display: grid;
     place-items: center;
+    flex-shrink: 0;
+  }
+
+  .score-badge::before {
+    content: "";
+    position: absolute;
+    inset: 3.5px;
+    border-radius: 50%;
+    background: #0E1016;
+  }
+
+  .score-badge > span {
+    position: relative;
+    z-index: 1;
     font-family: var(--font-display);
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 800;
     color: var(--text-primary);
-    flex-shrink: 0;
-    box-shadow: 0 0 10px rgba(255, 42, 77, 0.35);
+    line-height: 1;
   }
 
   /* =========================================================
@@ -1460,7 +1489,12 @@
 
   @media (min-width: 961px) {
     .article-layout .sidebar-column {
-      padding-bottom: 24%;
+      padding-bottom: min(27vw, 400px);
+    }
+
+    .article-layout .sidebar-column > section:has(.related-news-list) {
+      position: sticky;
+      top: calc(var(--header-height) + 1.25rem);
     }
   }
 
@@ -1601,6 +1635,23 @@
     height: 34px;
     color: var(--footer-text);
     transition: transform 0.16s ease, opacity 0.16s ease;
+  }
+
+  .social-link[aria-label*="YouTube"] {
+    color: #FF0000;
+  }
+
+  .social-link[aria-label*="TikTok"] {
+    color: #0B0C10;
+    filter: drop-shadow(-1.5px -1px 0 #25F4EE) drop-shadow(1.5px 1px 0 #FE2C55);
+  }
+
+  .social-link[aria-label*="Facebook"] {
+    color: #1877F2;
+  }
+
+  .social-link[aria-label*="Instagram"] {
+    color: #E1306C;
   }
 
   .social-link:hover {

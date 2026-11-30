@@ -38,14 +38,11 @@
     track.querySelectorAll("img").forEach((img) => applyImageFallback(img, img.dataset.fallbackLabel));
 
     const dots = Array.from(dotsContainer.querySelectorAll(".carousel-dot"));
-    let activeSlide = 0;
 
     function goToSlide(index) {
-      activeSlide = index;
       dots.forEach((dot, i) => {
         dot.setAttribute("aria-selected", String(i === index));
       });
-      // Subtle shift on desktop or scroll shift on narrower viewports
       const shiftPercent = index * 8;
       track.style.transform = `translateX(-${shiftPercent}%)`;
     }
@@ -94,41 +91,46 @@
   }
 
   function initReviewsWidget() {
-    const list = document.getElementById("reviews-list");
-    const filter = document.getElementById("reviews-category-filter");
-    if (!list) return;
+    const widgets = document.querySelectorAll(".reviews-widget");
+    if (!widgets.length) return;
 
-    function renderReviews(category = "ALL") {
-      const filtered =
-        category === "ALL"
-          ? data.latestReviews
-          : data.latestReviews.filter((r) => r.category === category);
+    widgets.forEach((widget) => {
+      const list = widget.querySelector(".reviews-list");
+      const filter = widget.querySelector(".reviews-filter-select");
+      if (!list) return;
 
-      list.innerHTML = filtered
-        .map(
-          (rev) => `
-        <li class="review-row">
-          <a href="${rev.url}" class="review-row-left">
-            <img class="review-thumb" src="${rev.img}" alt="${rev.title}" data-fallback-label="${rev.title}">
-            <div class="review-info">
-              <div class="review-title">${rev.title}</div>
-              <div class="review-subtitle">${rev.subtitle} &middot; ${rev.category}</div>
-            </div>
-          </a>
-          <div class="score-badge" aria-label="Score ${rev.score} out of 10">${rev.score}</div>
-        </li>`
-        )
-        .join("");
+      function renderReviews(category = "ALL") {
+        const filtered =
+          category === "ALL"
+            ? data.latestReviews
+            : data.latestReviews.filter((r) => r.category === category);
 
-      list.querySelectorAll("img").forEach((img) => applyImageFallback(img, img.dataset.fallbackLabel));
-    }
+        list.innerHTML = filtered
+          .map(
+            (rev) => `
+          <li class="review-row">
+            <a href="${rev.url}" class="review-row-left">
+              <img class="review-thumb" src="${rev.img}" alt="${rev.title}" data-fallback-label="${rev.title}">
+              <div class="review-info">
+                <div class="review-title">${rev.title}</div>
+                <div class="review-subtitle">${rev.subtitle} &middot; ${rev.category}</div>
+              </div>
+            </a>
+            <div class="score-badge" style="--score: ${rev.score}" aria-label="Điểm ${rev.score} trên 10"><span>${rev.score}</span></div>
+          </li>`
+          )
+          .join("");
 
-    renderReviews("ALL");
-    if (filter) {
-      filter.addEventListener("change", (e) => {
-        renderReviews(e.target.value);
-      });
-    }
+        list.querySelectorAll("img").forEach((img) => applyImageFallback(img, img.dataset.fallbackLabel));
+      }
+
+      renderReviews("ALL");
+      if (filter) {
+        filter.addEventListener("change", (e) => {
+          renderReviews(e.target.value);
+        });
+      }
+    });
   }
 
   function initRelatedNews() {
@@ -199,6 +201,125 @@
     });
   }
 
+  function initNavigationAndSpaViews() {
+    const homeView = document.getElementById("home-view");
+    const articleView = document.getElementById("article-view");
+
+    function setActiveNav(action) {
+      document.querySelectorAll(".nav-link[data-nav-action], .mobile-nav-link[data-nav-action]").forEach((link) => {
+        if (link.dataset.navAction === action) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    function showHomeView({ scrollTarget = null, navAction = "home", pushHistory = true } = {}) {
+      if (homeView && articleView) {
+        homeView.hidden = false;
+        articleView.hidden = true;
+      }
+      setActiveNav(navAction);
+
+      if (pushHistory && window.location.hash === "#palworld-review") {
+        history.pushState({ view: "home" }, "", "index.html");
+      }
+
+      if (scrollTarget) {
+        const el = document.querySelector(scrollTarget);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showArticleView({ pushHistory = true } = {}) {
+      if (!homeView || !articleView) return;
+      homeView.hidden = true;
+      articleView.hidden = false;
+      setActiveNav("news");
+
+      if (pushHistory) {
+        history.pushState({ view: "article" }, "", "#palworld-review");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Handle header / mobile / footer navigation actions
+    document.addEventListener("click", (e) => {
+      const navTrigger = e.target.closest("[data-nav-action]");
+      if (navTrigger) {
+        const action = navTrigger.dataset.navAction;
+
+        // ESPORTS: keep current state without scrolling or navigating
+        if (action === "esports") {
+          e.preventDefault();
+          return;
+        }
+
+        if (homeView && articleView) {
+          e.preventDefault();
+          if (action === "home") {
+            showHomeView({ navAction: "home" });
+          } else if (action === "news") {
+            showHomeView({ scrollTarget: "#latest-news", navAction: "news" });
+          } else if (action === "reviews") {
+            // Scroll to the visible ĐÁNH GIÁ MỚI NHẤT widget
+            if (!articleView.hidden) {
+              setActiveNav("reviews");
+              const target = document.getElementById("article-reviews-widget");
+              if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+            } else {
+              showHomeView({ scrollTarget: "#reviews-widget", navAction: "reviews" });
+            }
+          } else if (action === "explore") {
+            showHomeView({ scrollTarget: "#explore", navAction: "explore" });
+          }
+        }
+        return;
+      }
+
+      // Handle clicking Palworld Spotlight Banner or in-page article links on index.html
+      if (homeView && articleView) {
+        const articleTrigger = e.target.closest("[data-open-article], a[href^='review.html']");
+        if (articleTrigger) {
+          e.preventDefault();
+          const profileDialog = document.getElementById("profile-dialog");
+          if (profileDialog && profileDialog.open) profileDialog.close();
+          const searchPopover = document.getElementById("search-results");
+          if (searchPopover) searchPopover.hidden = true;
+          showArticleView({ pushHistory: true });
+        }
+      }
+    });
+
+    // Browser Back/Forward support
+    if (homeView && articleView) {
+      window.addEventListener("popstate", () => {
+        if (window.location.hash === "#palworld-review") {
+          showArticleView({ pushHistory: false });
+        } else {
+          showHomeView({ pushHistory: false });
+        }
+      });
+
+      // Handle initial URL hash on load
+      const hash = window.location.hash;
+      if (hash === "#palworld-review") {
+        showArticleView({ pushHistory: false });
+      } else if (hash === "#latest-news") {
+        showHomeView({ scrollTarget: "#latest-news", navAction: "news", pushHistory: false });
+      } else if (hash === "#reviews-widget") {
+        showHomeView({ scrollTarget: "#reviews-widget", navAction: "reviews", pushHistory: false });
+      } else if (hash === "#explore") {
+        showHomeView({ scrollTarget: "#explore", navAction: "explore", pushHistory: false });
+      }
+    }
+  }
+
   function initDialogs() {
     const menuBtn = document.getElementById("menu-btn");
     const menuDialog = document.getElementById("mobile-nav-dialog");
@@ -253,6 +374,7 @@
     initReviewsWidget();
     initRelatedNews();
     initSearch();
+    initNavigationAndSpaViews();
     initDialogs();
     initYouTubeEmbed();
   });

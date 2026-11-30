@@ -147,7 +147,7 @@ window.GGWP_DATA = {
       title: "Hades II",
       subtitle: "Đánh giá trên GGWP",
       category: "ACTION",
-      score: 8,
+      score: 6,
       img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145350/header.jpg",
       url: "review.html"
     },
